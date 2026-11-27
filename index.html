@@ -113,16 +113,16 @@
 
         <div class="tabs-strip" role="tablist" aria-label="ClaimShield modules">
           <button class="tab-pill active" role="tab" aria-selected="true" data-tab="scrubber">
-            <span class="tab-num">1</span> Pre-Submission Claim Scrubber
+            <span class="tab-num">1</span> Claim Scrubber
           </button>
           <button class="tab-pill" role="tab" aria-selected="false" data-tab="remittance">
-            <span class="tab-num">2</span> Remittance Denial Analyzer &amp; Appeal
+            <span class="tab-num">2</span> Denial Appeal Builder
           </button>
           <button class="tab-pill" role="tab" aria-selected="false" data-tab="roi">
-            <span class="tab-num">3</span> Clinic Cashflow Recovery Calculator
+            <span class="tab-num">3</span> Cashflow ROI Calculator
           </button>
           <button class="tab-pill" role="tab" aria-selected="false" data-tab="privacy">
-            <span class="tab-num">4</span> Emirates ID / PDPL Redaction Engine
+            <span class="tab-num">4</span> Emirates ID &amp; PDPL Redactor
           </button>
         </div>
 
@@ -251,11 +251,11 @@
                   <label class="field">
                     <span>Official Denial Code</span>
                     <select id="aDenialCode">
-                      <option value="MNEC-003">MNEC-003 — Service not clinically indicated</option>
-                      <option value="AUTH-001">AUTH-001 — Prior approval missing / unmapped</option>
-                      <option value="CODE-010">CODE-010 — Clinician specialty mismatch</option>
-                      <option value="MNEC-004">MNEC-004 — Missing clinical observation / pointer</option>
-                      <option value="TIME-001">TIME-001 — Timely filing / resubmission window</option>
+                      <option value="MNEC-003">MNEC-003 · Medical Necessity</option>
+                      <option value="AUTH-001">AUTH-001 · Prior Auth Missing</option>
+                      <option value="CODE-010">CODE-010 · Specialty Mismatch</option>
+                      <option value="MNEC-004">MNEC-004 · Missing Observation</option>
+                      <option value="TIME-001">TIME-001 · Timely Filing Window</option>
                     </select>
                   </label>
                   <label class="field">
