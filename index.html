@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimShield GCC — UAE eClaimLink, Shafafiya &amp; Saudi NPHIES Claim Audit Platform</title>
+  <meta name="description" content="Pre-adjudication claim scrubbing, denial recovery, and Emirates ID / Iqama local redaction for Dubai DHA eClaimLink, Abu Dhabi DoH Shafafiya, and Saudi NPHIES clinics and polyclinics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- Single-line Google-clean white sticky navigation -->
+  <header class="nav-shell">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="ClaimShield GCC Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.8v5.7c0 5.1 3.2 9.8 7.5 11 4.3-1.2 7.5-5.9 7.5-11V5.8L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">ClaimShield</span>
+          <span class="brand-tag">DHA &middot; Shafafiya &middot; NPHIES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workbench" data-jump-tab="scrubber">Claim Scrubber</a>
+        <a href="#workbench" data-jump-tab="remittance">Denial Recovery</a>
+        <a href="#workbench" data-jump-tab="roi">Revenue ROI</a>
+        <a href="#workbench" data-jump-tab="privacy">PDPL Redaction</a>
+        <a href="#why-us">Why ClaimShield</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btnOpenModalNav" class="btn-pill btn-pill-primary" type="button">
+          Free 50-Claim Audit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-pill">
+        <span class="status-dot"></span>
+        <span>Built for Dubai DHA eClaimLink &middot; Abu Dhabi Shafafiya &middot; Saudi NPHIES</span>
+      </div>
+      <h1 class="hero-title">Stop losing 15%–25% of your clinic’s insurance revenue to preventable claim rejections.</h1>
+      <p class="hero-subtitle">
+        Audit DHA <code>Claim.Submission</code> XML, Shafafiya batches, and NPHIES FHIR JSON before submission. Catch <strong>AUTH-001</strong>, <strong>MNEC-003</strong>, and <strong>CODE-010</strong> denials locally in seconds, generate payer-ready resubmission appeals, and recover blocked AED &amp; SAR cashflow with zero patient data leaving your network.
+      </p>
+      <div class="hero-cta">
+        <a href="#workbench" class="btn-pill btn-pill-primary btn-lg">Run Live Claim Scrubber</a>
+        <button id="btnOpenModalHero" class="btn-pill btn-pill-tonal btn-lg" type="button">Request Free 50-Claim Audit</button>
+      </div>
+      <div class="hero-trust-row">
+        <div class="trust-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" stroke="#137333" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#137333" stroke-width="2" stroke-linecap="round"/></svg>
+          Emirates ID &amp; Iqama redacted 100% locally in browser
+        </div>
+        <div class="trust-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1a73e8" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg>
+          Daman &middot; NextCare &middot; Sukoon &middot; NAS &middot; MedNet &middot; Neuron
+        </div>
+        <div class="trust-chip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#5f6368" stroke-width="2"/><path d="M7 10h10M7 14h6" stroke="#5f6368" stroke-width="2" stroke-linecap="round"/></svg>
+          Zero-risk recovery fee model (pay from recovered revenue)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Interactive Workbench -->
+  <section id="workbench" class="workbench-section">
+    <div class="container">
+      <div class="workbench-shell">
+        <div class="workspace-bar">
+          <div class="workspace-left">
+            <span class="ws-eyebrow">Regulatory Authority</span>
+            <select id="regulatorSelect" class="ws-select" aria-label="Select GCC Health Authority">
+              <option value="dha">Dubai — DHA eClaimLink (AED · XML)</option>
+              <option value="doh">Abu Dhabi — DoH Shafafiya (AED · XML)</option>
+              <option value="nphies">Saudi Arabia — CHI NPHIES (SAR · FHIR R4)</option>
+            </select>
+          </div>
+          <div class="workspace-metrics">
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">Batch Billed</span>
+              <span class="mini-kpi-val mono" id="kpiTotalBilled">--</span>
+            </div>
+            <div class="mini-kpi-sep"></div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">At-Risk Caught</span>
+              <span class="mini-kpi-val mono text-red" id="kpiAtRisk">--</span>
+            </div>
+            <div class="mini-kpi-sep"></div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">Clean Claim Rate</span>
+              <span class="mini-kpi-val mono text-green" id="kpiCleanRate">--</span>
+            </div>
+            <div class="mini-kpi-sep"></div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">PHI Redacted</span>
+              <span class="mini-kpi-val mono text-green" id="kpiPhiRedacted">0 EIDs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-strip" role="tablist" aria-label="ClaimShield modules">
+          <button class="tab-pill active" role="tab" aria-selected="true" data-tab="scrubber">
+            <span class="tab-num">1</span> Pre-Submission Claim Scrubber
+          </button>
+          <button class="tab-pill" role="tab" aria-selected="false" data-tab="remittance">
+            <span class="tab-num">2</span> Remittance Denial Analyzer &amp; Appeal
+          </button>
+          <button class="tab-pill" role="tab" aria-selected="false" data-tab="roi">
+            <span class="tab-num">3</span> Clinic Cashflow Recovery Calculator
+          </button>
+          <button class="tab-pill" role="tab" aria-selected="false" data-tab="privacy">
+            <span class="tab-num">4</span> Emirates ID / PDPL Redaction Engine
+          </button>
+        </div>
+
+        <div class="workspace-body">
+          <!-- TAB 1: PRE-SUBMISSION CLAIM SCRUBBER -->
+          <div id="tab-scrubber" class="tab-panel active">
+            <div class="section-head">
+              <div>
+                <h2>Pre-Submission Claim Scrubber (eClaimLink XML / Shafafiya XML / NPHIES FHIR)</h2>
+                <p>Drop a real DHA or Shafafiya <code>Claim.Submission</code> XML batch (or Saudi NPHIES FHIR JSON). Emirates IDs and patient names are stripped automatically in browser memory before checking <strong>AUTH-001</strong>, <strong>MNEC-003</strong>, <strong>CODE-010</strong>, <strong>TIME-001</strong>, and <strong>PRCE-001</strong> edits.</p>
+              </div>
+              <div class="action-group">
+                <button id="btnLoadSampleBatch" class="btn-pill btn-pill-primary" type="button">Load Sample Dubai Polyclinic Batch</button>
+                <button id="btnExportAuditJson" class="btn-pill btn-pill-outline" type="button" disabled>Export De-Identified Audit JSON</button>
+                <button id="btnPrintAudit" class="btn-pill btn-pill-outline" type="button" disabled>Print / Save PDF Report</button>
+              </div>
+            </div>
+
+            <div id="dropZone" class="drop-surface" tabindex="0" role="button" aria-label="Upload eClaimLink XML or NPHIES JSON batch">
+              <input type="file" id="claimFileInput" accept=".xml,.json" hidden />
+              <div class="drop-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div class="drop-title">Drop DHA eClaimLink XML, Shafafiya XML, or NPHIES FHIR JSON here, or click to select</div>
+              <div class="drop-sub">100% browser-local execution (UAE Federal Health Data Law No. 2 of 2019 &amp; Saudi PDPL safe). Zero files leave your device.</div>
+            </div>
+
+            <div id="scrubberResults" class="hidden">
+              <div class="meta-strip">
+                <div class="meta-item"><span class="meta-k">Detected Schema</span><strong id="metaFormat" class="mono">-</strong></div>
+                <div class="meta-item"><span class="meta-k">Claims Scanned</span><strong id="metaClaims" class="mono">0</strong></div>
+                <div class="meta-item"><span class="meta-k">Flagged Before Submission</span><strong id="metaFlagged" class="mono text-red">0</strong></div>
+                <div class="meta-item"><span class="meta-k">De-Identified Batch SHA-256</span><code id="metaHash" class="mono code-chip">-</code></div>
+              </div>
+
+              <div class="grid-2">
+                <div class="surface-card">
+                  <h3>Rejection Exposure by DHA / NPHIES Edit Rule</h3>
+                  <ul id="ruleSummaryList" class="audit-list"></ul>
+                </div>
+                <div class="surface-card">
+                  <h3>Exposure Breakdown by Insurance Payer / TPA</h3>
+                  <ul id="payerSummaryList" class="audit-list"></ul>
+                </div>
+              </div>
+
+              <div class="surface-card">
+                <div class="card-bar">
+                  <h3>Line-by-Line Claim Audit &amp; Recommended Fixes</h3>
+                  <div class="filter-bar">
+                    <select id="severityFilter" class="filter-select" aria-label="Filter claims by status">
+                      <option value="all">All Claims</option>
+                      <option value="flagged">At-Risk Only</option>
+                      <option value="clean">Clean Only</option>
+                    </select>
+                    <input type="search" id="claimSearch" class="search-field" placeholder="Search claim ID, payer, ICD, or code..." />
+                  </div>
+                </div>
+                <div class="table-scroll">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Claim ID (Redacted)</th>
+                        <th>Payer / TPA</th>
+                        <th>Diagnosis (ICD-10)</th>
+                        <th>Activity / CPT</th>
+                        <th>Net Amount</th>
+                        <th>Flagged Rule</th>
+                        <th>Action to Prevent Denial</th>
+                      </tr>
+                    </thead>
+                    <tbody id="claimsTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: REMITTANCE DENIAL ANALYZER & RESUBMISSION APPEAL -->
+          <div id="tab-remittance" class="tab-panel">
+            <div class="section-head">
+              <div>
+                <h2>Remittance Denial Analyzer &amp; Payer Appeal Builder</h2>
+                <p>Analyze rejected claims from your payer remittance advice (NextCare, Daman, Sukoon, NAS, MedNet) and draft a structured clinical resubmission appeal with DHA code justification in one click.</p>
+              </div>
+              <div class="action-group">
+                <button id="btnCopyAppeal" class="btn-pill btn-pill-primary" type="button">Copy Appeal Letter</button>
+                <button id="btnDownloadAppeal" class="btn-pill btn-pill-outline" type="button">Download Resubmission Pack</button>
+              </div>
+            </div>
+
+            <div class="grid-2-uneven">
+              <form id="appealForm" class="surface-card form-stack">
+                <h3>Denied Claim &amp; Resubmission Details</h3>
+                <div class="field-2">
+                  <label class="field">
+                    <span>Clinic / Facility Name (DHA/DoH ID)</span>
+                    <input type="text" id="aFacility" value="Al Jumeirah Multi-Specialty Polyclinic (DHA-F-004821)" />
+                  </label>
+                  <label class="field">
+                    <span>Insurance Payer / TPA</span>
+                    <select id="aPayer">
+                      <option value="NextCare (TPA)">NextCare (TPA)</option>
+                      <option value="Daman — National Health Insurance">Daman — National Health Insurance</option>
+                      <option value="Sukoon / Bupa Global UAE">Sukoon / Bupa Global UAE</option>
+                      <option value="NAS Administration Services">NAS Administration Services</option>
+                      <option value="MedNet UAE">MedNet UAE</option>
+                      <option value="Neuron LLC">Neuron LLC</option>
+                      <option value="Bupa Arabia / Tawuniya (NPHIES)">Bupa Arabia / Tawuniya (NPHIES)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="field-2">
+                  <label class="field">
+                    <span>Claim ID / Remittance Reference</span>
+                    <input type="text" id="aClaimId" value="CLM-DXB-2026-88412" />
+                  </label>
+                  <label class="field">
+                    <span>Denied Amount (AED / SAR)</span>
+                    <input type="number" id="aAmount" value="3450" min="0" step="50" />
+                  </label>
+                </div>
+
+                <div class="field-2">
+                  <label class="field">
+                    <span>Official Denial Code</span>
+                    <select id="aDenialCode">
+                      <option value="MNEC-003">MNEC-003 — Service not clinically indicated</option>
+                      <option value="AUTH-001">AUTH-001 — Prior approval missing / unmapped</option>
+                      <option value="CODE-010">CODE-010 — Clinician specialty mismatch</option>
+                      <option value="MNEC-004">MNEC-004 — Missing clinical observation / pointer</option>
+                      <option value="TIME-001">TIME-001 — Timely filing / resubmission window</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>CPT / Procedure &amp; Corrected ICD-10</span>
+                    <input type="text" id="aCodes" value="CPT 73721 (Knee MRI) · ICD-10 M23.21 + S83.241A" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Clinical Justification / Attached Supporting Evidence</span>
+                  <textarea id="aEvidence" rows="4">Patient presented with persistent mechanical knee locking, positive McMurray test, and failed 6 weeks of conservative physiotherapy (documented in attached orthopedic progress notes dated 2026-10-12). Secondary diagnosis S83.241A (bucket-handle tear of medial meniscus) omitted on initial electronic submission; updated XML and radiology order attached.</textarea>
+                </label>
+              </form>
+
+              <div class="surface-card">
+                <div class="card-bar">
+                  <h3>Payer-Ready Resubmission Appeal</h3>
+                  <span class="pill pill-pass">eClaimLink / Shafafiya Format</span>
+                </div>
+                <pre id="appealPreview" class="code-box"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: CLINIC CASHFLOW RECOVERY CALCULATOR -->
+          <div id="tab-roi" class="tab-panel">
+            <div class="section-head">
+              <div>
+                <h2>Clinic Revenue Leakage &amp; Recovery ROI Calculator</h2>
+                <p>Estimate how much monthly insurance revenue your Dubai, Abu Dhabi, or Riyadh clinic is currently losing to avoidable rejections — and how much net cash returns under a zero-risk recovery engagement.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-card form-stack">
+                <h3>Your Clinic’s Current Billing Profile</h3>
+                <div class="field-2">
+                  <label class="field">
+                    <span>Currency</span>
+                    <select id="rCurrency">
+                      <option value="AED">AED (UAE Dirham)</option>
+                      <option value="SAR">SAR (Saudi Riyal)</option>
+                      <option value="USD">USD (US Dollar)</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Clinic Type</span>
+                    <select id="rType">
+                      <option value="polyclinic">Multi-Specialty Polyclinic</option>
+                      <option value="dental">Dental &amp; Implant Center</option>
+                      <option value="derma">Dermatology &amp; Aesthetic Clinic</option>
+                      <option value="ortho">Orthopedic / Physio / Specialty</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Monthly Insurance Claims Billed (<span id="rCurLabel">AED</span>)</span>
+                  <input type="number" id="rMonthly" value="650000" min="50000" max="50000000" step="25000" />
+                </label>
+
+                <label class="field">
+                  <span>Current Initial Rejection / Denial Rate (%)</span>
+                  <input type="number" id="rDenialPct" value="18" min="3" max="45" step="1" />
+                </label>
+
+                <label class="field">
+                  <span>Share of Denials Currently Written Off Unrecovered (%)</span>
+                  <input type="number" id="rWriteoffPct" value="40" min="10" max="90" step="5" />
+                </label>
+              </div>
+
+              <div class="surface-card">
+                <h3>Projected 12-Month Cashflow Impact</h3>
+                <div class="roi-banner">
+                  <div class="roi-label">Estimated Annual Revenue Leaked (Unrecovered Write-Offs)</div>
+                  <div class="roi-big mono text-red" id="outAnnualLeak">AED 561,600</div>
+                </div>
+
+                <div class="grant-panel" style="margin-top:16px;">
+                  <div class="grant-head">ClaimShield Recovery Projection (65% Prevented / Recovered)</div>
+                  <div class="grant-cols">
+                    <div>
+                      <div class="meta-k">Monthly Blocked Cash</div>
+                      <div class="grant-val mono" id="outMonthlyBlocked">AED 117,000</div>
+                    </div>
+                    <div>
+                      <div class="meta-k">Est. Annual Cash Recovered</div>
+                      <div class="grant-val mono text-green" id="outRecovered">AED 365,040</div>
+                    </div>
+                    <div>
+                      <div class="meta-k">Net Clinic Gain (After 8% Fee)</div>
+                      <div class="grant-val mono text-green" id="outNetGain">AED 335,837</div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="helper-text" style="margin-top:14px;">
+                  Most Dubai &amp; Riyadh polyclinics start with a free 50-claim anonymized denial audit before signing a monthly retainer or contingency recovery agreement — zero upfront risk.
+                </p>
+                <button id="btnOpenModalRoi" class="btn-pill btn-pill-primary" type="button">Request Free 50-Claim Audit for This Volume</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: EMIRATES ID / PDPL REDACTION ENGINE -->
+          <div id="tab-privacy" class="tab-panel">
+            <div class="section-head">
+              <div>
+                <h2>UAE Health Data Law &amp; Saudi PDPL De-Identification Engine</h2>
+                <p>Test how ClaimShield strips Emirates IDs (<code>784-YYYY-NNNNNNN-C</code>), Saudi Iqamas, phone numbers, and patient names locally in your browser before any external reviewer or audit log ever sees clinical codes.</p>
+              </div>
+              <div class="action-group">
+                <button id="btnRunRedaction" class="btn-pill btn-pill-primary" type="button">Redact PHI Locally Now</button>
+                <button id="btnCopyRedacted" class="btn-pill btn-pill-outline" type="button">Copy De-Identified Output</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-card form-stack">
+                <h3>Raw Clinic XML / Text (Contains Sensitive PHI)</h3>
+                <textarea id="rawPhiInput" rows="12" class="mono-textarea">&lt;Claim&gt;
+  &lt;ID&gt;CLM-DXB-2026-9014&lt;/ID&gt;
+  &lt;MemberID&gt;NX-992847110&lt;/MemberID&gt;
+  &lt;EmiratesIDNumber&gt;784-1987-4528193-4&lt;/EmiratesIDNumber&gt;
+  &lt;PatientName&gt;Ahmed Al Mansoori&lt;/PatientName&gt;
+  &lt;Mobile&gt;+971 50 482 9104&lt;/Mobile&gt;
+  &lt;PayerID&gt;TPA002-NextCare&lt;/PayerID&gt;
+  &lt;Diagnosis&gt;&lt;Type&gt;Principal&lt;/Type&gt;&lt;Code&gt;J06.9&lt;/Code&gt;&lt;/Diagnosis&gt;
+  &lt;Activity&gt;&lt;Code&gt;70551&lt;/Code&gt;&lt;Net&gt;2400.00&lt;/Net&gt;&lt;Clinician&gt;DHA-P-018291&lt;/Clinician&gt;&lt;/Activity&gt;
+&lt;/Claim&gt;</textarea>
+              </div>
+
+              <div class="surface-card">
+                <div class="card-bar">
+                  <h3>De-Identified Output (Safe for Coding Audit)</h3>
+                  <span class="pill pill-pass" id="redactCountBadge">Ready</span>
+                </div>
+                <pre id="redactedOutput" class="code-box"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authority & Comparison Section -->
+  <section id="why-us" class="authority-section">
+    <div class="container">
+      <div class="section-intro">
+        <div class="eyebrow-blue">Built for GCC Private Healthcare</div>
+        <h2>Why Dubai &amp; Riyadh clinics partner with ClaimShield instead of relying on overloaded billing desks</h2>
+        <p>Standard EMR software submits whatever a busy receptionist types. ClaimShield acts as your dedicated pre-submission clinical gate and denial-recovery team before payers lock your cashflow for 90+ days.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-tag">Standard Clinic EMR Only</div>
+          <h3>Submits avoidable errors blindly</h3>
+          <ul class="clean-bullets">
+            <li>Only validates basic XML syntax — misses payer-specific medical necessity rules</li>
+            <li>Front-desk staff miss Prior Authorization IDs during busy clinic hours</li>
+            <li>Rejected remittances pile up untouched in eClaimLink / Shafafiya portals</li>
+            <li>15%–25% of monthly insurance revenue stuck in 90-day aging or written off</li>
+          </ul>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-tag">US / Western RCM Software</div>
+          <h3>Not built for UAE or Saudi rules</h3>
+          <ul class="clean-bullets">
+            <li>Built for US Medicare/X12 837 — lacks DHA XML, Shafafiya &amp; Saudi SBS codes</li>
+            <li>Requires uploading raw patient files to US servers (violates UAE/Saudi data laws)</li>
+            <li>Charges hefty annual SaaS licenses without helping recover denied remittances</li>
+            <li>Zero local support for NextCare, Daman, Sukoon, NAS, or NPHIES edits</li>
+          </ul>
+        </div>
+
+        <div class="compare-card compare-card-featured">
+          <div class="compare-tag tag-blue">ClaimShield GCC Managed Audit</div>
+          <h3>Software + specialist denial recovery</h3>
+          <ul class="clean-bullets">
+            <li>Catches AUTH-001, MNEC-003, CODE-010 &amp; TIME-001 errors before submission</li>
+            <li>Local Emirates ID &amp; Iqama pseudonymization keeps 100% of PHI inside your clinic</li>
+            <li>Generates structured clinical appeal letters for rejected remittance batches</li>
+            <li>Starts with a zero-cost 50-claim audit — scale on flat monthly or recovery-share</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="steps-band">
+        <div class="step-box">
+          <span class="step-idx">01</span>
+          <h4>Free 50-Claim Anonymized Audit</h4>
+          <p>Redact Emirates IDs locally using Tab 4 and share 30–50 recent rejected claims. Within 24 hours we quantify exact recoverable AED/SAR by payer and denial code.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-idx">02</span>
+          <h4>Pre-Submission Scrubber Rollout</h4>
+          <p>We tailor rules to your clinic’s exact specialty (dental, derma, ortho, GP) and active TPA payer contracts (NextCare, Daman, Sukoon, NAS, MedNet).</p>
+        </div>
+        <div class="step-box">
+          <span class="step-idx">03</span>
+          <h4>Weekly Denial Recovery &amp; Clean Claims</h4>
+          <p>Your billing desk pushes clean batches on the first pass while our team tracks rejected remittances and drafts clinical appeals before filing windows expire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Find out how much AED / SAR your clinic can recover this month — at zero cost.</h2>
+        <p>Send us 30–50 anonymized rejected claims (zero patient names or Emirates IDs) and receive a full payer-by-payer recovery breakdown within 24 hours.</p>
+      </div>
+      <div class="cta-actions">
+        <button id="btnOpenModalFooter" class="btn-pill btn-pill-white btn-lg" type="button">Request Free 50-Claim Audit</button>
+        <button id="btnCopyEmail" class="btn-pill btn-pill-dark-outline btn-lg" type="button">Copy Email: xity4uu@gmail.com</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ClaimShield GCC</strong> &middot; Pre-Adjudication Claim Audit &amp; Denial Recovery for UAE &amp; Saudi Healthcare</div>
+      <div class="footer-right">
+        <span>Zero-upload local redaction</span>
+        <span>&middot;</span>
+        <a href="mailto:xity4uu@gmail.com">xity4uu@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Onboarding / Free Audit Modal -->
+  <div id="auditModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Request Your Free 50-Claim Anonymized Audit</h3>
+          <p>We reply within 1 business day with your tailored audit checklist and recovery estimate.</p>
+        </div>
+        <button id="btnCloseModal" class="icon-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body form-stack">
+        <div class="field-2">
+          <label class="field">
+            <span>Health Authority / Region</span>
+            <select id="mRegion">
+              <option value="Dubai — DHA eClaimLink">Dubai — DHA eClaimLink</option>
+              <option value="Abu Dhabi — DoH Shafafiya">Abu Dhabi — DoH Shafafiya</option>
+              <option value="Saudi Arabia — CHI NPHIES">Saudi Arabia — CHI NPHIES</option>
+              <option value="Multi-Emirate / GCC Group">Multi-Emirate / GCC Group</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Clinic / Medical Center Name</span>
+            <input type="text" id="mClinic" placeholder="e.g. Jumeirah Dental & Medical Center" />
+          </label>
+        </div>
+
+        <div class="field-2">
+          <label class="field">
+            <span>Primary Specialty</span>
+            <select id="mSpecialty">
+              <option value="Multi-Specialty Polyclinic">Multi-Specialty Polyclinic</option>
+              <option value="Dental & Implant Center">Dental &amp; Implant Center</option>
+              <option value="Dermatology / Aesthetic Clinic">Dermatology / Aesthetic Clinic</option>
+              <option value="Orthopedic / Physio / Rehab">Orthopedic / Physio / Rehab</option>
+              <option value="RCM / Medical Billing Agency">RCM / Medical Billing Agency</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Monthly Insurance Volume</span>
+            <select id="mVolume">
+              <option value="Under 300k AED/SAR per month">Under 300k AED/SAR / month</option>
+              <option value="300k - 1M AED/SAR per month">300k – 1M AED/SAR / month</option>
+              <option value="1M - 5M+ AED/SAR per month">1M – 5M+ AED/SAR / month</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Top Payers or Rejection Headaches (Optional)</span>
+          <textarea id="mNotes" rows="3" placeholder="e.g. High MNEC-003 and AUTH-001 rejections with NextCare and Sukoon, using InstaHMS / ClinicPro..."></textarea>
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button id="btnCopyBrief" class="btn-pill btn-pill-outline" type="button">Copy Brief</button>
+        <a id="btnSendBrief" class="btn-pill btn-pill-primary" href="mailto:xity4uu@gmail.com">Open Pre-Filled Audit Email</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
