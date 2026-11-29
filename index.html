@@ -8,22 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Single-line Google-clean white sticky navigation -->
   <header class="nav-shell">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="ClaimShield GCC Home">
-        <span class="brand-emblem" aria-hidden="true">
+        <span class="brand-emblem" id="brandMark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M12 2.5L4.5 5.8v5.7c0 5.1 3.2 9.8 7.5 11 4.3-1.2 7.5-5.9 7.5-11V5.8L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="brand-copy">
-          <span class="brand-name">ClaimShield</span>
-          <span class="brand-tag">DHA &middot; Shafafiya &middot; NPHIES</span>
+          <span class="brand-name" id="brandNameText">ClaimShield</span>
+          <span class="brand-tag" id="brandBadgeText">DHA &middot; Shafafiya &middot; NPHIES</span>
         </span>
       </a>
 
@@ -32,13 +32,29 @@
         <a href="#workbench" data-jump-tab="remittance">Denial Recovery</a>
         <a href="#workbench" data-jump-tab="roi">Revenue ROI</a>
         <a href="#workbench" data-jump-tab="privacy">PDPL Redaction</a>
-        <a href="#why-us">Why ClaimShield</a>
+        <a href="#pricing">Pricing</a>
       </nav>
 
       <div class="nav-actions">
+        <button id="btnWhiteLabelToggle" class="btn-ghost-sm" type="button" title="Preview your RCM agency branding">
+          White-Label View
+        </button>
         <button id="btnOpenModalNav" class="btn-pill btn-pill-primary" type="button">
           Free 50-Claim Audit
         </button>
+      </div>
+    </div>
+
+    <!-- Subtle RCM Agency White-Label Preview Drawer -->
+    <div id="wlBar" class="wl-drawer hidden">
+      <div class="container wl-inner">
+        <span class="wl-caption">RCM Agency White-Label Preview</span>
+        <input type="text" id="wlAgencyInput" class="wl-input" placeholder="Agency or clinic name (e.g. AccuMed ClaimShield)" />
+        <label class="wl-color-wrap">
+          <span>Brand accent</span>
+          <input type="color" id="wlColorInput" value="#0f766e" aria-label="Brand accent color" />
+        </label>
+        <button id="wlResetBtn" class="btn-ghost-sm" type="button">Reset</button>
       </div>
     </div>
   </header>
@@ -467,6 +483,61 @@
     </div>
   </section>
 
+  <!-- Transparent Pricing & Pilot Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-intro">
+        <div class="eyebrow-blue">Simple, Zero-Risk Plans</div>
+        <h2>Start with a free 50-claim audit — scale only when you see real AED recovered</h2>
+        <p>Built for independent Dubai, Abu Dhabi &amp; Sharjah private clinics and UAE medical billing / RCM agencies. No long lock-in contracts.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Zero-Risk Entry</div>
+          <h3>Free 50-Claim Audit</h3>
+          <div class="price-amount">AED 0 <span>/ 24-hour delivery</span></div>
+          <p class="price-desc">See exactly how much blocked revenue sits in your recent rejected claims before paying a single dirham.</p>
+          <ul class="clean-bullets">
+            <li>Up to 50 anonymized DHA / Shafafiya / NPHIES claims audited</li>
+            <li>Payer-by-payer exposure report (NextCare, Daman, Thiqa, Sukoon)</li>
+            <li>Ready-to-submit clinical appeal drafts for top 5 high-value denials</li>
+            <li>100% browser-local Emirates ID redaction (UAE PDPL safe)</li>
+          </ul>
+          <button class="btn-pill btn-pill-outline btn-block" type="button" data-select-plan="Free 50-Claim Anonymized Audit (AED 0)">Request Free 50-Claim Audit</button>
+        </div>
+
+        <div class="price-card price-card-featured">
+          <div class="price-tier tag-blue">Most Popular &middot; Private Clinics</div>
+          <h3>Clinic Pre-Submission Desk</h3>
+          <div class="price-amount">AED 2,500 <span>/ month (or 8% recovery fee)</span></div>
+          <p class="price-desc">For independent multi-specialty, dental, diagnostic MRI/CT, ortho, eye &amp; fertility clinics (3–25 doctors).</p>
+          <ul class="clean-bullets">
+            <li>Unlimited DHA eClaimLink &amp; DoH Shafafiya XML pre-submission scrubbing</li>
+            <li>Custom rules tuned to your clinic’s exact specialty &amp; TPA contracts</li>
+            <li>1-click payer-ready denial appeal builder &amp; PDF executive reports</li>
+            <li>Zero PHI cloud upload — runs locally on your clinic workstations</li>
+          </ul>
+          <button class="btn-pill btn-pill-primary btn-block" type="button" data-select-plan="Clinic Pre-Submission Desk (AED 2,500/mo or 8% Recovery)">Start Clinic Pilot</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier">Channel Partners &middot; Billing Agencies</div>
+          <h3>RCM Agency White-Label</h3>
+          <div class="price-amount">AED 5,500 <span>/ month (up to 20 clinics)</span></div>
+          <p class="price-desc">For UAE medical billing, coding &amp; RCM agencies managing claim portfolios across multiple provider facilities.</p>
+          <ul class="clean-bullets">
+            <li>Full white-label portal with your agency name, logo &amp; brand colors</li>
+            <li>Unlimited medical coders, billing staff &amp; client audit exports</li>
+            <li>DHA eClaimLink, DoH Shafafiya &amp; Saudi NPHIES FHIR R4 modules</li>
+            <li>Priority custom payer-edit updates &amp; direct onboarding support</li>
+          </ul>
+          <button class="btn-pill btn-pill-outline btn-block" type="button" data-select-plan="UAE RCM Agency White-Label (AED 5,500/mo - up to 20 clinics)">Book Agency White-Label Pilot</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA Band -->
   <section class="cta-band">
     <div class="container cta-inner">
@@ -476,7 +547,7 @@
       </div>
       <div class="cta-actions">
         <button id="btnOpenModalFooter" class="btn-pill btn-pill-white btn-lg" type="button">Request Free 50-Claim Audit</button>
-        <button id="btnCopyEmail" class="btn-pill btn-pill-dark-outline btn-lg" type="button">Copy Email: xity4uu@gmail.com</button>
+        <button id="btnCopyEmail" class="btn-pill btn-pill-dark-outline btn-lg" type="button">Copy Email: ceo9inesolution@gmail.com</button>
       </div>
     </div>
   </section>
@@ -487,7 +558,7 @@
       <div class="footer-right">
         <span>Zero-upload local redaction</span>
         <span>&middot;</span>
-        <a href="mailto:xity4uu@gmail.com">xity4uu@gmail.com</a>
+        <a href="mailto:ceo9inesolution@gmail.com">ceo9inesolution@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -497,13 +568,22 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="modalTitle">Request Your Free 50-Claim Anonymized Audit</h3>
-          <p>We reply within 1 business day with your tailored audit checklist and recovery estimate.</p>
+          <h3 id="modalTitle">Start Your ClaimShield GCC Pilot or Free Audit</h3>
+          <p>We reply within 1 business day with your tailored audit checklist and onboarding setup.</p>
         </div>
         <button id="btnCloseModal" class="icon-close" type="button" aria-label="Close modal">&times;</button>
       </div>
 
       <div class="modal-body form-stack">
+        <label class="field">
+          <span>Selected Engagement / Plan</span>
+          <select id="mPlan">
+            <option value="Free 50-Claim Anonymized Audit (AED 0)">Free 50-Claim Anonymized Audit (AED 0)</option>
+            <option value="Clinic Pre-Submission Desk (AED 2,500/mo or 8% Recovery)">Clinic Pre-Submission Desk (AED 2,500/mo or 8% Recovery)</option>
+            <option value="UAE RCM Agency White-Label (AED 5,500/mo - up to 20 clinics)">UAE RCM Agency White-Label (AED 5,500/mo - up to 20 clinics)</option>
+          </select>
+        </label>
+
         <div class="field-2">
           <label class="field">
             <span>Health Authority / Region</span>
@@ -515,7 +595,7 @@
             </select>
           </label>
           <label class="field">
-            <span>Clinic / Medical Center Name</span>
+            <span>Clinic / RCM Agency Name</span>
             <input type="text" id="mClinic" placeholder="e.g. Jumeirah Dental & Medical Center" />
           </label>
         </div>
@@ -526,8 +606,9 @@
             <select id="mSpecialty">
               <option value="Multi-Specialty Polyclinic">Multi-Specialty Polyclinic</option>
               <option value="Dental & Implant Center">Dental &amp; Implant Center</option>
+              <option value="Diagnostic / MRI / CT / Lab">Diagnostic / MRI / CT / Lab</option>
               <option value="Dermatology / Aesthetic Clinic">Dermatology / Aesthetic Clinic</option>
-              <option value="Orthopedic / Physio / Rehab">Orthopedic / Physio / Rehab</option>
+              <option value="Orthopedic / Physio / Ophthalmology / IVF">Orthopedic / Physio / Ophthalmology / IVF</option>
               <option value="RCM / Medical Billing Agency">RCM / Medical Billing Agency</option>
             </select>
           </label>
@@ -543,17 +624,17 @@
 
         <label class="field">
           <span>Top Payers or Rejection Headaches (Optional)</span>
-          <textarea id="mNotes" rows="3" placeholder="e.g. High MNEC-003 and AUTH-001 rejections with NextCare and Sukoon, using InstaHMS / ClinicPro..."></textarea>
+          <textarea id="mNotes" rows="3" placeholder="e.g. High MNEC-003 and AUTH-001 rejections with NextCare, Daman, Thiqa or Sukoon..."></textarea>
         </label>
       </div>
 
       <div class="modal-foot">
         <button id="btnCopyBrief" class="btn-pill btn-pill-outline" type="button">Copy Brief</button>
-        <a id="btnSendBrief" class="btn-pill btn-pill-primary" href="mailto:xity4uu@gmail.com">Open Pre-Filled Audit Email</a>
+        <a id="btnSendBrief" class="btn-pill btn-pill-primary" href="mailto:ceo9inesolution@gmail.com">Open Pre-Filled Audit Email</a>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

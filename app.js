@@ -131,6 +131,101 @@ const SAMPLE_DHA_XML = `<?xml version="1.0" encoding="UTF-8"?>
   </Claim>
 </Claim.Submission>`;
 
+const SAMPLE_DOH_SHAFAFIYA_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<Claim.Submission>
+  <Header>
+    <SenderID>DOH-MF-002914</SenderID>
+    <ReceiverID>C001-DAMAN</ReceiverID>
+    <TransactionDate>29/11/2026 09:30</TransactionDate>
+    <RecordCount>6</RecordCount>
+    <DispositionFlag>PRODUCTION</DispositionFlag>
+  </Header>
+  <Claim>
+    <ID>SHF-AUH-41001</ID>
+    <PayerID>Daman Thiqa (C001)</PayerID>
+    <EmiratesIDNumber>784-1986-2291048-3</EmiratesIDNumber>
+    <PatientName>Khalid Al Dhaheri</PatientName>
+    <Gross>3900.00</Gross>
+    <PatientShare>0.00</PatientShare>
+    <Net>3900.00</Net>
+    <Encounter><Start>18/11/2026 11:20</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>M51.26</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>3</Type><Code>72148</Code><Net>3900.00</Net><Clinician>DOH-P-09124-ORTH</Clinician><PriorAuthorizationID></PriorAuthorizationID></Activity>
+  </Claim>
+  <Claim>
+    <ID>SHF-AUH-41002</ID>
+    <PayerID>Daman Enhanced (C001)</PayerID>
+    <EmiratesIDNumber>784-1992-8810342-9</EmiratesIDNumber>
+    <PatientName>Mariam Al Mazrouei</PatientName>
+    <Gross>2450.00</Gross>
+    <PatientShare>200.00</PatientShare>
+    <Net>2250.00</Net>
+    <Encounter><Start>19/11/2026 15:10</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>L70.0</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>3</Type><Code>70551</Code><Net>2250.00</Net><Clinician>DOH-P-04412-DERM</Clinician><PriorAuthorizationID>SHF-AUTH-7721</PriorAuthorizationID></Activity>
+  </Claim>
+  <Claim>
+    <ID>SHF-AUH-41003</ID>
+    <PayerID>ADNIC Platinum</PayerID>
+    <EmiratesIDNumber>784-1978-5519082-1</EmiratesIDNumber>
+    <PatientName>Saeed Al Ketbi</PatientName>
+    <Gross>4600.00</Gross>
+    <PatientShare>100.00</PatientShare>
+    <Net>4500.00</Net>
+    <Encounter><Start>21/11/2026 10:00</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>H25.9</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>3</Type><Code>29881</Code><Net>4500.00</Net><Clinician>DOH-P-07311-OPH</Clinician><PriorAuthorizationID></PriorAuthorizationID></Activity>
+  </Claim>
+  <Claim>
+    <ID>SHF-AUH-41004</ID>
+    <PayerID>NextCare Abu Dhabi</PayerID>
+    <EmiratesIDNumber>784-1990-1928374-5</EmiratesIDNumber>
+    <PatientName>Huda Al Shamsi</PatientName>
+    <Gross>1650.00</Gross>
+    <PatientShare>150.00</PatientShare>
+    <Net>1400.00</Net>
+    <Encounter><Start>22/11/2026 14:45</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>K02.9</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>6</Type><Code>D2740</Code><Net>1400.00</Net><Clinician>DOH-P-06110-DEN</Clinician><PriorAuthorizationID>SHF-AUTH-8904</PriorAuthorizationID></Activity>
+  </Claim>
+  <Claim>
+    <ID>SHF-AUH-41005</ID>
+    <PayerID>Daman Thiqa (C001)</PayerID>
+    <EmiratesIDNumber>784-1985-6632019-7</EmiratesIDNumber>
+    <PatientName>Noura Al Ameri</PatientName>
+    <Gross>950.00</Gross>
+    <PatientShare>0.00</PatientShare>
+    <Net>950.00</Net>
+    <Encounter><Start>23/11/2026 09:15</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>E11.9</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>3</Type><Code>83036</Code><Net>950.00</Net><Clinician>DOH-P-03219-IM</Clinician><PriorAuthorizationID>SHF-AUTH-9910</PriorAuthorizationID></Activity>
+  </Claim>
+  <Claim>
+    <ID>SHF-AUH-41006</ID>
+    <PayerID>ADNIC Gold</PayerID>
+    <EmiratesIDNumber>784-1989-4102938-2</EmiratesIDNumber>
+    <PatientName>Faisal Al Qubaisi</PatientName>
+    <Gross>1200.00</Gross>
+    <PatientShare>100.00</PatientShare>
+    <Net>1100.00</Net>
+    <Encounter><Start>24/11/2026 16:00</Start></Encounter>
+    <Diagnosis><Type>Principal</Type><Code>M54.5</Code></Diagnosis>
+    <Activity><ID>A1</ID><Type>3</Type><Code>97110</Code><Net>1100.00</Net><Clinician>DOH-P-05892-PT</Clinician><PriorAuthorizationID>SHF-AUTH-9952</PriorAuthorizationID></Activity>
+  </Claim>
+</Claim.Submission>`;
+
+const SAMPLE_NPHIES_JSON = JSON.stringify({
+  resourceType: "Bundle",
+  type: "collection",
+  entry: [
+    { resource: { resourceType: "Claim", id: "NPH-RUH-7011", created: "2026-11-20", insurer: { display: "Bupa Arabia" }, diagnosis: [{ diagnosisCodeableConcept: { coding: [{ code: "J06.9" }] } }], careTeam: [{ provider: { reference: "SCFHS-GP-4410" } }], item: [{ productOrService: { coding: [{ code: "73721" }] }, net: { value: 2950 } }] } },
+    { resource: { resourceType: "Claim", id: "NPH-RUH-7012", created: "2026-11-21", insurer: { display: "Tawuniya" }, diagnosis: [{ diagnosisCodeableConcept: { coding: [{ code: "K04.7" }] } }], careTeam: [{ provider: { reference: "SCFHS-DEN-8821" } }], item: [{ productOrService: { coding: [{ code: "D6010" }] }, net: { value: 4200 } }] } },
+    { resource: { resourceType: "Claim", id: "NPH-RUH-7013", created: "2026-11-22", insurer: { display: "MedGulf KSA" }, diagnosis: [{ diagnosisCodeableConcept: { coding: [{ code: "E11.9" }] } }], careTeam: [{ provider: { reference: "SCFHS-IM-2201" } }], supportingInfo: [{ category: { coding: [{ code: "preauth" }] }, valueString: "NPH-AUTH-44901" }], item: [{ productOrService: { coding: [{ code: "83036" }] }, net: { value: 780 } }] } }
+  ]
+});
+
+const DEFAULT_BRAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L4.5 5.8v5.7c0 5.1 3.2 9.8 7.5 11 4.3-1.2 7.5-5.9 7.5-11V5.8L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 const HIGH_COST_AUTH_CODES = new Set(["73721", "70551", "72148", "74177", "D2740", "D6010", "45378", "29881"]);
 
 const state = {
@@ -559,18 +654,20 @@ async function runLocalRedaction() {
 
 /* Modal Mailto */
 function buildAuditMailto() {
+  const plan = document.getElementById("mPlan")?.value || "Free 50-Claim Anonymized Audit (AED 0)";
   const region = document.getElementById("mRegion").value;
-  const clinic = document.getElementById("mClinic").value.trim() || "(Your Clinic Name)";
+  const clinic = document.getElementById("mClinic").value.trim() || "(Your Clinic / Agency Name)";
   const spec = document.getElementById("mSpecialty").value;
   const vol = document.getElementById("mVolume").value;
-  const notes = document.getElementById("mNotes").value.trim() || "Interested in a free 50-claim anonymized denial audit.";
+  const notes = document.getElementById("mNotes").value.trim() || "Interested in getting started with ClaimShield GCC.";
 
-  const subject = `Free 50-Claim Audit Request - ${clinic}`;
+  const subject = `ClaimShield GCC Inquiry (${plan.split(" (")[0]}) - ${clinic}`;
   const body =
     `Hi ClaimShield GCC team,\n\n` +
-    `We would like to request a free 50-claim anonymized rejection audit.\n\n` +
+    `We would like to start the following engagement:\n\n` +
+    `Selected Plan: ${plan}\n` +
     `Authority / Region: ${region}\n` +
-    `Clinic Name: ${clinic}\n` +
+    `Clinic / RCM Agency Name: ${clinic}\n` +
     `Specialty: ${spec}\n` +
     `Monthly Insurance Volume: ${vol}\n` +
     `Notes / Top Payers: ${notes}\n`;
@@ -578,8 +675,22 @@ function buildAuditMailto() {
   return {
     subject,
     body,
-    href: `mailto:xity4uu@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    href: `mailto:ceo9inesolution@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   };
+}
+
+function loadSampleForActiveRegulator() {
+  const btn = document.getElementById("btnLoadSampleBatch");
+  if (state.regulator === "doh") {
+    btn.textContent = "Load Sample Abu Dhabi Shafafiya Batch";
+    return ingestBatchText(SAMPLE_DOH_SHAFAFIYA_XML, true);
+  }
+  if (state.regulator === "nphies") {
+    btn.textContent = "Load Sample Saudi NPHIES FHIR Batch";
+    return ingestBatchText(SAMPLE_NPHIES_JSON, false);
+  }
+  btn.textContent = "Load Sample Dubai Polyclinic Batch";
+  return ingestBatchText(SAMPLE_DHA_XML, true);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -591,11 +702,11 @@ document.addEventListener("DOMContentLoaded", () => {
     a.addEventListener("click", () => switchTab(a.dataset.jumpTab));
   });
 
-  // Regulator switcher
+  // Regulator switcher — auto-load matching DHA / Shafafiya / NPHIES sample!
   document.getElementById("regulatorSelect").addEventListener("change", (e) => {
     state.regulator = e.target.value;
     document.getElementById("rCurrency").value = state.regulator === "nphies" ? "SAR" : "AED";
-    renderScrubber();
+    loadSampleForActiveRegulator();
     updateAppealPreview();
     updateRoi();
   });
@@ -635,7 +746,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("btnLoadSampleBatch").addEventListener("click", () => {
-    ingestBatchText(SAMPLE_DHA_XML, true);
+    loadSampleForActiveRegulator();
   });
 
   document.getElementById("btnExportAuditJson").addEventListener("click", () => {
@@ -685,12 +796,59 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => (b.textContent = "Copy De-Identified Output"), 1500);
   });
 
-  // Modal
+  // White-Label RCM Agency Preview
+  const wlToggle = document.getElementById("btnWhiteLabelToggle");
+  const wlBar = document.getElementById("wlBar");
+  const wlInput = document.getElementById("wlAgencyInput");
+  const wlColor = document.getElementById("wlColorInput");
+  const wlReset = document.getElementById("wlResetBtn");
+
+  if (wlToggle && wlBar) {
+    wlToggle.addEventListener("click", () => {
+      wlBar.classList.toggle("hidden");
+      if (!wlBar.classList.contains("hidden")) wlInput.focus();
+    });
+    wlInput.addEventListener("input", () => {
+      const val = wlInput.value.trim();
+      document.getElementById("brandNameText").textContent = val || "ClaimShield";
+      document.getElementById("brandBadgeText").textContent = val ? "RCM Partner Portal" : "DHA · Shafafiya · NPHIES";
+      if (val) {
+        const initials = val.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() || "").join("");
+        document.getElementById("brandMark").textContent = initials || "CS";
+      } else {
+        document.getElementById("brandMark").innerHTML = DEFAULT_BRAND_SVG;
+      }
+    });
+    wlColor.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--accent", wlColor.value);
+      document.documentElement.style.setProperty("--accent-hover", wlColor.value);
+    });
+    wlReset.addEventListener("click", () => {
+      wlInput.value = "";
+      wlColor.value = "#1a73e8";
+      document.getElementById("brandNameText").textContent = "ClaimShield";
+      document.getElementById("brandBadgeText").textContent = "DHA · Shafafiya · NPHIES";
+      document.getElementById("brandMark").innerHTML = DEFAULT_BRAND_SVG;
+      document.documentElement.style.setProperty("--accent", "#1a73e8");
+      document.documentElement.style.setProperty("--accent-hover", "#1557b0");
+    });
+  }
+
+  // Modal & Pricing Plan Triggers
   const modal = document.getElementById("auditModal");
-  const openModal = () => { modal.classList.remove("hidden"); syncBrief(); };
+  const openModal = (selectedPlan) => {
+    if (selectedPlan && document.getElementById("mPlan")) {
+      document.getElementById("mPlan").value = selectedPlan;
+    }
+    modal.classList.remove("hidden");
+    syncBrief();
+  };
   const closeModal = () => modal.classList.add("hidden");
   ["btnOpenModalNav", "btnOpenModalHero", "btnOpenModalRoi", "btnOpenModalFooter"].forEach((id) => {
-    document.getElementById(id).addEventListener("click", openModal);
+    document.getElementById(id).addEventListener("click", () => openModal());
+  });
+  document.querySelectorAll("[data-select-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => openModal(btn.dataset.selectPlan));
   });
   document.getElementById("btnCloseModal").addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
@@ -698,28 +856,30 @@ document.addEventListener("DOMContentLoaded", () => {
   function syncBrief() {
     document.getElementById("btnSendBrief").setAttribute("href", buildAuditMailto().href);
   }
-  ["mRegion", "mClinic", "mSpecialty", "mVolume", "mNotes"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", syncBrief);
-    document.getElementById(id).addEventListener("change", syncBrief);
+  ["mPlan", "mRegion", "mClinic", "mSpecialty", "mVolume", "mNotes"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", syncBrief);
+    el.addEventListener("change", syncBrief);
   });
 
   document.getElementById("btnCopyBrief").addEventListener("click", async () => {
     const { subject, body } = buildAuditMailto();
-    await navigator.clipboard.writeText(`To: xity4uu@gmail.com\nSubject: ${subject}\n\n${body}`);
+    await navigator.clipboard.writeText(`To: ceo9inesolution@gmail.com\nSubject: ${subject}\n\n${body}`);
     const b = document.getElementById("btnCopyBrief");
     b.textContent = "Copied";
     setTimeout(() => (b.textContent = "Copy Brief"), 1500);
   });
 
   document.getElementById("btnCopyEmail").addEventListener("click", async () => {
-    await navigator.clipboard.writeText("xity4uu@gmail.com");
+    await navigator.clipboard.writeText("ceo9inesolution@gmail.com");
     const b = document.getElementById("btnCopyEmail");
-    b.textContent = "Copied: xity4uu@gmail.com";
-    setTimeout(() => (b.textContent = "Copy Email: xity4uu@gmail.com"), 1600);
+    b.textContent = "Copied: ceo9inesolution@gmail.com";
+    setTimeout(() => (b.textContent = "Copy Email: ceo9inesolution@gmail.com"), 1600);
   });
 
   // Initial state: load sample Dubai polyclinic batch immediately
-  ingestBatchText(SAMPLE_DHA_XML, true);
+  loadSampleForActiveRegulator();
   updateAppealPreview();
   updateRoi();
   runLocalRedaction();
